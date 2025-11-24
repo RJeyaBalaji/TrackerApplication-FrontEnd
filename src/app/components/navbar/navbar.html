@@ -1,0 +1,22 @@
+<nav class="navbar" aria-label="Primary navigation">
+  <ng-container *ngIf="shouldShowNavbar()">
+    <a class="navbar-brand" routerLink="/products" routerLinkActive="active" aria-label="Home">Daily Tracker</a>
+    <ul class="navbar-links">
+      <li *ngIf="isAdmin">
+        <a routerLink="/add-product" routerLinkActive="active" class="nav-link" aria-label="Add Product">
+          ➕ <span class="link-text">Add User</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/profile" routerLinkActive="active" class="nav-link" aria-label="My Profile">
+          👤 <span class="link-text">My Profile</span>
+        </a>
+      </li>
+      <li *ngIf="isLoggedIn">
+        <a href="#" (click)="logout()" class="nav-link" aria-label="Logout">
+          🏠 <span class="link-text">Logout</span>
+        </a>
+      </li>
+    </ul>
+  </ng-container>
+</nav>

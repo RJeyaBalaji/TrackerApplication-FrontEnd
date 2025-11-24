@@ -1,0 +1,53 @@
+<div class="signup-container">
+  <h2 class="title">📝 Sign Up</h2>
+
+  <form [formGroup]="signupForm" (ngSubmit)="onSubmit()" class="signup-form">
+    <label class="label" for="name">Name</label>
+    <input
+      id="name"
+      type="text"
+      formControlName="name"
+      class="input"
+      placeholder="Your full name"
+    />
+
+    <label class="label" for="email">Email</label>
+    <input
+      id="email"
+      type="email"
+      formControlName="email"
+      class="input"
+      placeholder="you@example.com"
+    />
+
+    <label class="label" for="password">Password</label>
+    <input
+      id="password"
+      type="password"
+      formControlName="password"
+      class="input"
+      placeholder="Create a password"
+    />
+
+    <button type="submit" class="btn-submit" [disabled]="signupForm.invalid">
+      Sign Up
+    </button>
+  </form>
+
+  <div *ngIf="signupSuccess" class="success-message" role="alert" style="color: green; margin-top: 12px;">
+    🎉 Account created successfully! Redirecting to login...
+  </div>
+
+  <div *ngIf="signupError" class="error-message" role="alert" style="color: red; margin-top: 12px;">
+    ❌ Account creation failed. Please try again.
+  </div>
+
+  <div style="text-align: center; margin-top: 16px;">
+    <span>Already have an account?</span>
+    <span
+      (click)="goToLogin()"
+      style="margin-left: 6px; color: #1a73e8; cursor: pointer; text-decoration: underline;"
+      >Login here</span
+    >
+  </div>
+</div>

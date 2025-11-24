@@ -1,0 +1,111 @@
+<mat-card class="filter-card">
+  <form class="filter-panel">
+    <mat-form-field appearance="fill">
+      <mat-label>Employee</mat-label>
+      <mat-select [(ngModel)]="employee" name="employee">
+        <mat-option value="">All Employees</mat-option>
+        <mat-option *ngFor="let e of employees" [value]="e.resourceName">
+          {{ e.resourceName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Start Date</mat-label>
+      <input matInput [matDatepicker]="startPicker" [(ngModel)]="startDate" name="startDate" [ngModelOptions]="{standalone: true}">
+      <mat-datepicker-toggle matSuffix [for]="startPicker"></mat-datepicker-toggle>
+      <mat-datepicker #startPicker></mat-datepicker>
+    </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>End Date</mat-label>
+      <input matInput [matDatepicker]="endPicker" [(ngModel)]="endDate" name="endDate" [ngModelOptions]="{standalone: true}">
+      <mat-datepicker-toggle matSuffix [for]="endPicker"></mat-datepicker-toggle>
+      <mat-datepicker #endPicker></mat-datepicker>
+    </mat-form-field>
+
+
+    <div class="button-group">
+      <button mat-raised-button color="primary" (click)="onSubmit()">
+        <mat-icon>search</mat-icon> Submit
+      </button>
+      <button mat-raised-button color="warn" (click)="onReset()">
+        <mat-icon>refresh</mat-icon> Reset
+      </button>
+    </div>
+  </form>
+</mat-card>
+
+<mat-card class="table-card">
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+
+    <ng-container matColumnDef="employeeName">
+      <th mat-header-cell *matHeaderCellDef>Employee</th>
+      <td mat-cell *matCellDef="let r">{{ r.employeeName }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="reportDate">
+      <th mat-header-cell *matHeaderCellDef>Date</th>
+      <td mat-cell *matCellDef="let r">{{ r.reportDate }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="sprintNo">
+      <th mat-header-cell *matHeaderCellDef>Sprint</th>
+      <td mat-cell *matCellDef="let r">{{ r.sprintNo }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="parentPc">
+      <th mat-header-cell *matHeaderCellDef>Parent PC</th>
+      <td mat-cell *matCellDef="let r">{{ r.parentPc }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="ticketNo">
+      <th mat-header-cell *matHeaderCellDef>Ticket</th>
+      <td mat-cell *matCellDef="let r">{{ r.ticketNo }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="workPlanned">
+      <th mat-header-cell *matHeaderCellDef>Work Planned</th>
+      <td mat-cell *matCellDef="let r">{{ r.workPlanned }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="estimation">
+      <th mat-header-cell *matHeaderCellDef>Est (Hrs)</th>
+      <td mat-cell *matCellDef="let r">{{ r.estimation }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let r">
+        <mat-chip [style.backgroundColor]="getStatusColor(r.status)" selected>
+          {{ r.status }}
+        </mat-chip>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actualTime">
+      <th mat-header-cell *matHeaderCellDef>Actual</th>
+      <td mat-cell *matCellDef="let r">{{ r.actualTime }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="reasonForDelay">
+      <th mat-header-cell *matHeaderCellDef>Delay Reason</th>
+      <td mat-cell *matCellDef="let r">{{ r.reasonForDelay }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="comments">
+      <th mat-header-cell *matHeaderCellDef>Comments</th>
+      <td mat-cell *matCellDef="let r">
+        <span [matTooltip]="r.comments" matTooltipPosition="above">
+          {{ r.comments?.slice(0, 40) }}{{ r.comments?.length > 40 ? '...' : '' }}
+        </span>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+  </table>
+
+  <mat-paginator [pageSize]="15" [pageSizeOptions]="[10, 15, 25, 50]"></mat-paginator>
+</mat-card>
